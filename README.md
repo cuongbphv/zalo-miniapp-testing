@@ -3,6 +3,12 @@
 Game vòng quay may mắn cho Zalo Mini App: **React + TypeScript + zmp-ui + zmp-sdk + Recoil**.
 Bánh xe SVG quay mượt, số dư kim cương, lượt quay, popup trúng thưởng và lịch sử phần thưởng.
 
+## Ảnh chụp màn hình
+
+| Vòng quay | Trúng thưởng | Phần thưởng | Cá nhân |
+|---|---|---|---|
+| ![Màn vòng quay](screenshots/01-wheel.png) | ![Popup trúng thưởng](screenshots/02-prize.png) | ![Lịch sử phần thưởng](screenshots/03-rewards.png) | ![Trang cá nhân](screenshots/04-profile.png) |
+
 ## Cấu trúc
 
 ```

@@ -4,3 +4,4 @@ src/www
 .env
 .DS_Store
 *.log
+.claude
