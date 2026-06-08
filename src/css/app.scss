@@ -1,0 +1,332 @@
+// ===== Lucky Spin — theme lễ hội tím/vàng =====
+:root {
+  --bg-1: #6c2bd9;
+  --bg-2: #3b1578;
+  --gold: #ffd93d;
+  --gold-deep: #f5a623;
+  --ink: #2a1a4a;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.page {
+  background: #f4f0fb;
+}
+
+// Trang game: nền gradient + đốm sáng
+.page--game {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 217, 61, 0.25), transparent 45%),
+    linear-gradient(160deg, var(--bg-1) 0%, var(--bg-2) 100%);
+  color: #fff;
+  padding-bottom: 24px;
+  overflow-y: auto;
+}
+
+// ----- Thanh tài nguyên -----
+.topbar {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 16px 4px;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 14px;
+  backdrop-filter: blur(6px);
+
+  .zaui-icon {
+    color: var(--gold);
+  }
+}
+
+// ----- Tiêu đề -----
+.hero {
+  text-align: center;
+  padding: 10px 16px 4px;
+
+  &__title {
+    color: #fff !important;
+    font-size: 22px !important;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  }
+  &__sub {
+    color: rgba(255, 255, 255, 0.75) !important;
+    font-size: 13px;
+    margin-top: 2px;
+  }
+}
+
+// ----- Bánh xe -----
+.wheel {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  margin: 18px auto 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &__disc {
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: #fff;
+    padding: 6px;
+    box-shadow:
+      0 0 0 8px rgba(255, 255, 255, 0.18),
+      0 0 28px 6px rgba(255, 217, 61, 0.55),
+      0 16px 30px rgba(0, 0, 0, 0.35);
+    transition: transform 4.6s cubic-bezier(0.12, 0.78, 0.16, 1);
+    will-change: transform;
+  }
+
+  // Kim chỉ ở đỉnh
+  &__pointer {
+    position: absolute;
+    top: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 14px solid transparent;
+    border-right: 14px solid transparent;
+    border-top: 26px solid var(--gold);
+    filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.4));
+    z-index: 3;
+  }
+
+  // Nút QUAY ở trung tâm
+  &__hub {
+    position: absolute;
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    border: 4px solid #fff;
+    background: radial-gradient(circle at 35% 30%, #ffe680, var(--gold-deep));
+    color: var(--ink);
+    font-weight: 900;
+    font-size: 16px;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+    z-index: 4;
+    transition: transform 0.12s ease;
+
+    &:active {
+      transform: scale(0.93);
+    }
+    &:disabled {
+      opacity: 0.85;
+    }
+    &.is-spinning {
+      animation: hub-pulse 0.7s ease-in-out infinite;
+    }
+  }
+}
+
+@keyframes hub-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+// ----- Hành động phụ -----
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  cursor: pointer;
+
+  &:active { transform: scale(0.97); }
+}
+
+.hint {
+  color: rgba(255, 255, 255, 0.65) !important;
+}
+
+// ----- Popup trúng thưởng -----
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 8, 45, 0.62);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  animation: fade-in 0.2s ease;
+}
+
+.prize-card {
+  width: 78%;
+  max-width: 320px;
+  background: #fff;
+  border-radius: 24px;
+  padding: 28px 22px 22px;
+  text-align: center;
+  color: var(--ink);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  animation: pop-in 0.35s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+
+  &__emoji {
+    font-size: 64px;
+    line-height: 1;
+    animation: bounce 0.6s ease;
+  }
+  &__title {
+    margin-top: 10px;
+    color: var(--ink) !important;
+  }
+  &__label {
+    color: #6b6080 !important;
+    margin-top: 2px;
+  }
+  &__gems {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 14px 0 4px;
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--gold-deep);
+
+    .zaui-icon { color: var(--gold-deep); }
+  }
+
+  &.is-jackpot {
+    background: linear-gradient(160deg, #fff8e1, #ffe9a8);
+    box-shadow: 0 0 0 3px var(--gold), 0 20px 50px rgba(0, 0, 0, 0.4);
+  }
+  &.is-miss .prize-card__emoji {
+    filter: grayscale(0.3);
+  }
+}
+
+.btn-primary {
+  margin-top: 16px;
+  width: 100%;
+  border: none;
+  border-radius: 14px;
+  padding: 14px;
+  font-weight: 800;
+  font-size: 16px;
+  color: #fff;
+  background: linear-gradient(135deg, #7c3aed, #5b21b6);
+  cursor: pointer;
+
+  &:active { transform: scale(0.98); }
+}
+
+// ----- Trang phần thưởng -----
+.summary-card {
+  margin: 12px;
+  padding: 18px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--bg-1), var(--bg-2));
+  color: #fff;
+  text-align: center;
+
+  &__cap { color: rgba(255, 255, 255, 0.75) !important; }
+  &__value {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 32px;
+    font-weight: 900;
+    margin-top: 4px;
+
+    .zaui-icon { color: var(--gold); }
+  }
+}
+
+.reward-list { padding: 0 12px 12px; }
+
+.reward-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+
+  &__emoji { font-size: 26px; }
+  &__label { font-weight: 600; }
+  &__time { color: #999 !important; }
+  &__gain { font-weight: 800; color: var(--gold-deep); white-space: nowrap; }
+  &__miss { color: #bbb; font-weight: 700; }
+  &.is-miss { opacity: 0.75; }
+}
+
+.empty { color: #888; text-align: center; }
+.empty__sub { color: #aaa !important; margin-top: 4px; }
+
+// ----- Trang cá nhân -----
+.profile-head {
+  padding: 24px 16px 12px;
+  text-align: center;
+
+  &__name { margin-top: 10px; }
+  &__id { color: #999 !important; }
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 8px 16px 16px;
+}
+
+.stat-cell {
+  background: #fff;
+  border-radius: 16px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06);
+
+  .zaui-icon { color: var(--bg-1); font-size: 24px; }
+  &__value { font-size: 22px; font-weight: 900; color: var(--ink); }
+  &__label { font-size: 12px; color: #888; }
+}
+
+// ----- Animations -----
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.7); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes bounce {
+  0% { transform: scale(0.4); }
+  60% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}

@@ -1,0 +1,16 @@
+{
+  "app": {
+    "title": "Lucky Spin",
+    "headerColor": "#6C2BD9",
+    "textColor": "white",
+    "leftButton": "back",
+    "statusBar": "normal",
+    "actionBarHidden": true,
+    "hideAndroidBottomNavigationBar": true,
+    "hideIOSSafeAreaBottom": false,
+    "textColorTitleAndroid": "white"
+  },
+  "listCSS": [],
+  "listSyncJS": [],
+  "listAsyncJS": []
+}
